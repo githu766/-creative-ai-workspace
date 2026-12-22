@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio — Creative Workspace</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101114;color:#f4f4f5;font-family:Arial,sans-serif}
+header{padding:22px 20px;border-bottom:1px solid #292a30;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:19px;font-weight:bold;letter-spacing:1px}
+main{max-width:850px;margin:auto;padding:30px 20px}
+h1{font-size:30px;margin-bottom:8px}
+.sub{color:#92939c;font-size:14px}
+.section{margin-top:35px}
+.card{background:#1b1c21;border:1px solid #303138;border-radius:13px;padding:18px;margin-top:12px}
+textarea{width:100%;background:#111216;border:1px solid #383941;border-radius:9px;padding:14px;color:white;resize:vertical;font:inherit;min-height:85px}
+button{background:#eee;color:#151515;border:0;padding:12px 17px;border-radius:8px;font-weight:bold;cursor:pointer}
+.secondary{background:#292a30;color:white}
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.project{background:#1b1c21;border:1px solid #303138;padding:18px;border-radius:12px}
+.project small{color:#92939c}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+.tools span{background:#25262c;padding:12px;border-radius:8px;font-size:13px}
+#projectList{margin-top:12px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">STUDIO / AI</div>
+<div style="color:#999;font-size:12px">PERSONAL WORKSPACE</div>
+</header>
+<main>
+<h1>Your creative space.</h1>
+<p class="sub">Ideas, experiments and projects. All in one place.</p>
+
+<div class="section">
+<h2>Start something</h2>
+<div class="card">
+<textarea id="idea" placeholder="What are we creating today?"></textarea>
+<br><br>
+<button onclick="createProject()">+ New project</button>
+</div>
+</div>
+
+<div class="section">
+<h2>Your projects</h2>
+<div class="projects" id="projectList">
+<p class="sub">Your projects will appear here.</p>
+</div>
+</div>
+
+<div class="section">
+<h2>Connected tools</h2>
+<div class="tools">
+<span>FreeLLMAPI · Not connected</span>
+<span>Hyperframes · Not connected</span>
+<span>ElevenLabs · Not connected</span>
+</div>
+</div>
+</main>
+<script>
+function createProject(){
+const input=document.getElementById('idea');
+const name=input.value.trim();
+if(!name)return;
+const projects=JSON.parse(localStorage.getItem('studioProjects')||'[]');
+projects.push({name,date:new Date().toLocaleDateString()});
+localStorage.setItem('studioProjects',JSON.stringify(projects));
+input.value='';
+render();
+}
+function render(){
+const projects=JSON.parse(localStorage.getItem('studioProjects')||'[]');
+const list=document.getElementById('projectList');
+list.innerHTML='';
+if(!projects.length){
+list.innerHTML='<p class="sub">Your projects will appear here.</p>';
+return;
+}
+projects.forEach(p=>{
+const card=document.createElement('div');
+card.className='project';
+const title=document.createElement('strong');
+title.textContent=p.name;
+const date=document.createElement('p');
+date.innerHTML='<small>'+p.date+'</small>';
+card.append(title,date);
+list.appendChild(card);
+});
+}
+render();
+</script>
+</body>
+</html>
